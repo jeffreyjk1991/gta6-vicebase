@@ -410,6 +410,15 @@ for _guide in _trend_json.loads((_TrendPath(__file__).with_name("trend_guides.js
         read=_guide["read"],aliases=_guide["aliases"])
     articles[-1]["updated"]=_guide["updated"]
 
+# New, source-checked player search guides reviewed November 28, 2026.
+import json as _week_json
+from pathlib import Path as _WeekPath
+for _g in _week_json.loads((_WeekPath(__file__).with_name("week48_guides.json")).read_text(encoding="utf8")):
+    add(_g["slug"],_g["title"],_g["category"],_g["summary"],_g["answer"],
+        _g["steps"],_g["faqs"],sources=_g["sources"],status=_g["status"],
+        read=_g["read"],aliases=_g["aliases"])
+    articles[-1]["updated"]=_g["updated"]
+
 roadmap=[
  ('Interactive Leonida map','Pinned locations, collectibles, activities and route filters','At launch, after verifying real coordinates'),
  ('Mission-by-mission guide','Objectives, fail states, reward and no-spoiler toggles','Requires released-game testing'),

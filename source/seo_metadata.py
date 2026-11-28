@@ -79,6 +79,11 @@ for _guide in _intent_json.loads((_IntentPath(__file__).with_name("trend_guides.
     TITLE_OVERRIDES[_path]=_guide["seoTitle"]
     META_OVERRIDES[_path]=_guide["metaDesc"]
 
+for _guide in _intent_json.loads((_IntentPath(__file__).with_name("week48_guides.json")).read_text(encoding="utf8")):
+    _p="/guides/"+_guide["slug"]+"/"
+    TITLE_OVERRIDES[_p]=_guide["seoTitle"]
+    META_OVERRIDES[_p]=_guide["metaDesc"]
+
 def _tidy(text, limit=158):
     text = ' '.join(text.split())
     if len(text) <= limit:

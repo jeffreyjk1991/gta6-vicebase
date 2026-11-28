@@ -15,6 +15,9 @@ def render_home(guide_count, search_markup, icon):
             'id': 'trending-gta-6-questions', 'icon': 'gamepad-2',
             'title': 'Missions & gameplay', 'description': 'Walkthroughs, driving, saving & secrets',
             'links': [
+                ('Chapter 3 mission tracker','Interactive 28-mission checklist; spoilers hidden.','/guides/gta-6-chapter-3-mission-list-checklist/'),
+                ('Recover Jason\'s stash','Key Lento cash and photos after the fire.','/guides/gta-6-recover-jason-stash-key-lento/'),
+                ('Change clothes & save outfits','Safehouse wardrobe and car trunk.','/guides/gta-6-change-clothes-save-outfits/'),
                 ('Mission walkthroughs', 'Find a guide for your current objective.', '/guides/gta-6-missions-walkthroughs/'),
                 ('No mission marker?', 'Work out what to do next.', '/guides/gta-6-no-mission-marker-what-to-do/'),
                 ('Chapter 1 missables','Optional jobs before Tourist Trap.','/guides/gta-6-chapter-1-missables-tourist-trap/'),
@@ -37,6 +40,8 @@ def render_home(guide_count, search_markup, icon):
                 ('Map & saved places', 'Browse the community map of Leonida.', '/map/'),
                 ('Vice City: then & now', 'Compare locations and familiar themes.', '/guides/gta-6-map-vs-vice-city/'),
                 ('Leonida & Vice City', 'Get to know the regions and setting.', '/guides/gta-6-leonida-vice-city-map/'),
+                ('Mandy: actor and story','Pipework character, rumors and cast.','/guides/gta-6-mandy-voice-actor-character/'),
+                ('Ocelot Jugular location','Find Randy\'s wishlist vehicle in Belville.','/guides/gta-6-ocelot-bloodless-jugular-location/'),
                 ('Meet the characters', 'Explore the cast and their connections.', '/characters/'),
                 ('Jason & Lucia', 'Get to know the two lead characters.', '/guides/gta-6-jason-lucia-characters/'),
                 ('Voice actors', 'The voices behind Jason and Lucia.', '/guides/gta-6-jason-lucia-voice-actors/'),
@@ -48,6 +53,7 @@ def render_home(guide_count, search_markup, icon):
             'id': 'settings-spotlight', 'icon': 'wrench',
             'title': 'Setup, tools & fixes', 'description': 'Settings, calculators, downloads & troubleshooting',
             'links': [
+                ('Graphics downgrade claims','Patch comparisons and PS5 Pro context.','/guides/gta-6-graphics-downgrade-patch-ps5-pro/'),
                 ('Settings finder', 'Choose your console and play style.', '/guides/gta-6-best-settings/'),
                 ('Storage calculator', 'Check how much space to clear.', '/tools/#storage'),
                 ('Download estimator', 'Estimate your wait before installing.', '/tools/#download'),

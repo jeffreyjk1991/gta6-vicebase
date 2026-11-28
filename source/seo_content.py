@@ -42,5 +42,11 @@ SECTIONS['gta-6-beginner-preparation-guide'] = '''<section class="seo-extra"><h2
 for _guide in _issue_json.loads((_IssuePath(__file__).with_name("trend_guides.json")).read_text(encoding="utf8")):
     SECTIONS[_guide["slug"]]=_guide["extra"]
 
+# 28 November uniquely sourced supplemental tables and an interactive mission checklist.
+for _guide in _issue_json.loads((_IssuePath(__file__).with_name("week48_guides.json")).read_text(encoding="utf8")):
+    SECTIONS[_guide["slug"]]=_guide["extra"]
+
+SECTIONS['gta-6-pc-release-system-requirements'] = SECTIONS.get('gta-6-pc-release-system-requirements','') + '''
+<section class="seo-extra"><h2>GTA 6 PC port: November 28, 2026 verification</h2><p>Search interest in a Windows port is high, but a release date, executable download, price and official minimum/recommended requirements have not been announced by Rockstar. Treat third-party dates and purported benchmarks as speculation unless the <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Rockstar GTA VI page</a> confirms them.</p><p><strong>PC availability:</strong> GTA VI's confirmed launch platforms remain PS5 and Xbox Series X|S. Avoid websites promising a free GTA VI PC installer, Steam unlock or early access. See <a href="/guides/how-to-avoid-gta-6-scams-fake-leaks/">fake downloads and scam prevention</a> and <a href="/guides/gta-6-graphics-downgrade-patch-ps5-pro/">graphics performance analysis</a>.</p></section>'''
 def extra_sections(slug):
     return SECTIONS.get(slug,'')
