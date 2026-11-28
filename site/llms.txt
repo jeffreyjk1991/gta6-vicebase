@@ -50,3 +50,9 @@ Official support patch notes: https://support.rockstargames.com/articles/sN5pEdF
 - Did GTA 6 Graphics Get Downgraded After the November Patch?: https://www.gtasix.tech/guides/gta-6-graphics-downgrade-patch-ps5-pro/
 - How to Recover Jason's $5,000 Stash in GTA 6: https://www.gtasix.tech/guides/gta-6-recover-jason-stash-key-lento/
 Story missions are optionally spoiler-hidden and locally checkable. The site labels conflicting source counts and unverified rumors.
+
+## GSC Wizard priority answers (November 28, 2026)
+- GTA Vice City versus GTA 6 map: https://www.gtasix.tech/guides/gta-6-map-vs-vice-city/
+- GTA 6 no missions showing up: https://www.gtasix.tech/guides/gta-6-no-mission-marker-what-to-do/
+- GTA 6 Jason voice actor: https://www.gtasix.tech/guides/gta-6-jason-lucia-voice-actors/
+- GTA 6 Standard vs Ultimate: https://www.gtasix.tech/guides/gta-6-editions-compared/

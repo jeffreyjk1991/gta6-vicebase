@@ -6,9 +6,10 @@ content visible on each page, and search rankings cannot be guaranteed.
 import re
 
 TITLE_OVERRIDES = {
+    '/guides/gta-6-editions-compared/': 'GTA 6 Standard vs Ultimate: Worth It? | GTASIX',
     '/guides/gta-6-how-to-save/': 'How to Save in GTA 6: Autosave & 15 Slots | GTASIX',
     '/guides/gta-6-how-to-switch-characters/': 'GTA 6: How to Switch Jason & Lucia | GTASIX',
-    '/guides/gta-6-jason-lucia-voice-actors/': 'GTA 6 Voice Actors: Jason, Lucia & Cast | GTASIX',
+    '/guides/gta-6-jason-lucia-voice-actors/': 'GTA 6 Jason Voice Actor: Dylan Rourke | GTASIX',
     '/guides/gta-6-reviews-scores/': 'GTA 6 Reviews: Metacritic Score & Verdict | GTASIX',
     '/': 'GTA 6 Mission Help, Guides & Leonida Map | GTASIX',
     '/map/': 'GTA 6 Map: Detailed Leonida & Vice City | GTASIX',
@@ -34,11 +35,12 @@ TITLE_OVERRIDES = {
 }
 
 META_OVERRIDES = {
+    '/guides/gta-6-editions-compared/': 'Compare GTA 6 Standard and Ultimate editions: base game, bonus content and a later upgrade option. Check official listings before paying more.',
     '/guides/gta-6-release-date-and-time/': 'GTA 6 released November 19, 2026 for PS5 and Xbox Series X|S. Rockstar confirms availability; PC release date remains unannounced.',
     '/guides/gta-6-cheat-codes/': 'GTA 6 cheats reported by hands-on reviewers: story unlocks, how to enter them, money codes, and warnings about saving and trophies.',
     '/guides/gta-6-how-to-save/': 'How to save GTA 6 on PS5 and Xbox: 15 manual save slots, autosave, and why Save Game is greyed out during missions.',
     '/guides/gta-6-how-to-switch-characters/': 'GTA 6 controls for switching Jason and Lucia on PS5 and Xbox, when the Partner Menu unlocks, and why swapping is unavailable.',
-    '/guides/gta-6-jason-lucia-voice-actors/': 'GTA 6 voice actor confirmations: Dylan Rourke as Jason, Manni L. Perez as Lucia, and Stephen Root as Brian.',
+    '/guides/gta-6-jason-lucia-voice-actors/': 'Who voices Jason in GTA 6? Dylan Rourke plays Jason Duval. See Lucia actor Manni L. Perez and Brian actor Stephen Root with confirmed sources.',
     '/guides/gta-6-reviews-scores/': 'GTA 6 reviews and ratings: dated November 19 Metacritic 99/100 report, critic impressions, and current review links.',
     '/': "Stuck in GTA 6? Find mission hints, a next-step checklist, driving tips, a Leonida map and PS5 or Xbox fixes. Free, spoiler-conscious player guides.",
     '/map/': 'Explore the GTA 6 Leonida and Vice City community map with street-level zoom, location search and saved pins. Unofficial reconstruction, clearly labeled.',
