@@ -1,0 +1,20 @@
+/* Chapter 3 spoiler-controlled mission checklist; scoped to article. */
+.chapter-keeper{border:1px solid #635a6d;border-radius:13px;background:#181e2c;padding:clamp(15px,2vw,24px);margin:18px 0 26px;min-width:0}
+.chapter3-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#f2e5ed}
+.chapter3-top strong{font-size:17px}
+#chapter3-progress{font:700 11px/1.4 'Space Mono',monospace;color:#f6c5b0}
+.chapter3-track{height:11px;border-radius:20px;background:#383549;overflow:hidden;margin:14px 0 18px}
+#chapter3-fill{display:block;width:0;height:100%;background:#eeb4c8;transition:width .2s ease}
+.chapter-keeper details{border:1px solid #514a5c;border-radius:9px;overflow:hidden;margin:0}
+.chapter-keeper summary{padding:15px 17px;cursor:pointer;font-weight:700;color:#ffdfdf;background:#2c2939}
+.chapter-keeper summary:focus-visible,.chapter3-actions button:focus-visible,.chapter3-missions input:focus-visible{outline:2px solid #ffd0bd;outline-offset:2px}
+.chapter3-missions{margin:0;list-style:decimal;padding:15px 13px 15px 45px;display:grid;gap:2px}
+.chapter3-missions li{padding:0 7px;color:#d5cfdf;line-height:1.5}
+.chapter3-missions label{cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px 3px}
+.chapter3-missions input{accent-color:#edafbd;min-width:18px;min-height:18px}
+.chapter3-missions input:checked+span{color:#9d9aaa;text-decoration:line-through}
+.chapter3-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.chapter3-actions button{border:1px solid #987a8e;border-radius:8px;background:#34293a;color:#ffe2df;padding:10px 14px;font:700 12px 'Space Mono',monospace;cursor:pointer}
+.chapter3-actions button:hover{background:#433149}
+.chapter3-note{font-size:12px!important;color:#b4afc2!important;line-height:1.65!important}
+@media(max-width:600px){.chapter3-actions button{flex:1 1 100%}.chapter3-missions{padding-left:35px}.chapter3-top{align-items:flex-start;flex-direction:column}}
