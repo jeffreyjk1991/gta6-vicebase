@@ -18,7 +18,7 @@ CHARACTERS = [
       ],facts=[('STATUS','Officially profiled'),('AREA','Leonida Keys'),('BACKGROUND','Former Army service'),('TIES','Lucia, Brian, Cal')],connections=['lucia-caminos','brian-heder','cal-hampton'],
       image=DUO,position='68% 50%',theme='coral',image_label='Jason and Lucia official Rockstar artwork',
       evidence='Rockstar introduces Jason as an Army veteran now working for drug runners in the Keys and highlights his relationship with Lucia.',
-      unknown='No full mission list, endings, special abilities or confirmed voice actor has been supplied on his Rockstar character profile.'),
+      unknown='Rockstar\'s character profile does not provide a complete mission list or explain all story outcomes and abilities.'),
  dict(slug='lucia-caminos',name='Lucia Caminos',group='lead',group_label='PROTAGONIST',tagline='A SECOND CHANCE, AT A COST',region='Leonida / formerly Liberty City',role='Lead character',
       intro='Fresh out of prison, Lucia wants a better future and is determined to make the choices that get her there.',
       paragraphs=[
@@ -28,7 +28,7 @@ CHARACTERS = [
       ],facts=[('STATUS','Officially profiled'),('AREA','Leonida'),('BACKGROUND','Recently released from prison'),('TIES','Jason Duval')],connections=['jason-duval'],
       image=DUO,position='30% 50%',theme='pink',image_label='Lucia and Jason official Rockstar artwork',
       evidence='Rockstar confirms Lucia served time at Leonida Penitentiary, has family roots in Liberty City and wants to change her future.',
-      unknown='Specific character-switching mechanics, a complete backstory and a confirmed actor credit are not established in her official profile.'),
+      unknown='Her official character profile does not explain every character-switching restriction or her full backstory.'),
  dict(slug='cal-hampton',name='Cal Hampton',group='underworld',group_label='JASON\'S CIRCLE',tagline='PARANOIA IS A LIFESTYLE',region='Leonida Keys',role='Supporting character',
       intro='Jason\'s friend and fellow Brian Heder associate, more comfortable monitoring Coast Guard communications than chasing a bigger score.',
       paragraphs=[
@@ -38,7 +38,7 @@ CHARACTERS = [
       ],facts=[('STATUS','Officially profiled'),('AREA','Leonida / Keys circle'),('BACKGROUND','Brian\'s associate'),('TIES','Jason, Brian')],connections=['jason-duval','brian-heder'],
       image=ART+'Cal_Hampton_landscape.17k7bnt3myg.2.jpg?akim=1&imdensity=1&imwidth=1200',position='center',theme='violet',image_label='Cal Hampton official Rockstar promotional artwork',
       evidence='Rockstar identifies Cal as Jason\'s friend and an associate of Brian, and describes his interest in Coast Guard communications.',
-      unknown='No confirmed playable status, voice credit or mission outcomes have been officially disclosed.'),
+      unknown='The official character profile does not establish Cal as a playable lead or describe every mission outcome.'),
  dict(slug='brian-heder',name='Brian Heder',group='underworld',group_label='THE KEYS',tagline='OLD-SCHOOL KEYS OPERATOR',region='Leonida Keys',role='Supporting character',
       intro='A veteran smuggler operating through a boatyard, with Jason working for him and staying at one of his properties.',
       paragraphs=[
@@ -78,7 +78,7 @@ CHARACTERS = [
       ],facts=[('STATUS','Officially profiled'),('AREA','Vice City'),('BUSINESS','Only Raw Records'),('TIES','Boobie, Real Dimez')],connections=['boobie-ike','real-dimez'],
       image=ART+'DreQuan_Priest_landscape.0_b7hszyze6cy.jpg?akim=1&imdensity=1&imwidth=1200',position='center',theme='violet',image_label="Dre'Quan Priest official Rockstar promotional artwork",
       evidence='Rockstar states Dre\'Quan wants a career in music, has worked around Boobie\'s club and has signed Real Dimez.',
-      unknown='There is no confirmed playable music-production mode or named voice actor on his official profile.'),
+      unknown='His official character profile does not establish a playable music-production mode.'),
  dict(slug='real-dimez',name='Real Dimez',group='music',group_label='THE DUO',tagline='VIRAL HOOKS. BIG AMBITIONS.',region='Vice City',role='Musical duo: Bae-Luxe and Roxy',
       intro='Rappers Bae-Luxe and Roxy are chasing another breakthrough after early online success and a record-label deal.',
       paragraphs=[
@@ -88,6 +88,19 @@ CHARACTERS = [
       ],facts=[('STATUS','Officially profiled'),('AREA','Vice City'),('MEMBERS','Bae-Luxe and Roxy'),('TIES','Dre\'Quan, Only Raw')],connections=['dre-quan-priest','boobie-ike'],
       image=ART+'Real_Dimez_landscape.0637akp_a5a_q.jpg?akim=1&imdensity=1&imwidth=1200',position='center',theme='pink',image_label='Real Dimez official Rockstar promotional artwork',
       evidence='Rockstar names Bae-Luxe and Roxy as Real Dimez and confirms their connection with Only Raw Records.',
-      unknown='Track lists, voice performers and any in-game performance missions are not fully established by official character information.'),
+      unknown='The official character profile does not document every track or in-game performance mission.'),
 ]
 BY_SLUG = {c['slug']:c for c in CHARACTERS}
+
+# Official Main Cast credits checked December 2, 2026.
+CREDITS = 'https://www.rockstargames.com/VI/credits'
+CAST_CREDITS = {
+    "jason-duval": "Rockstar's official GTA VI credits list Dylan Rourke as Jason Duval.",
+    "lucia-caminos": "Rockstar's official GTA VI credits list Manni L. Perez as Lucia Caminos.",
+    "cal-hampton": "Rockstar's official GTA VI credits list Bobby Moynihan as Cal Hampton.",
+    "brian-heder": "Rockstar's official GTA VI credits list Stephen Root as Brian Heder.",
+    "raul-bautista": "Rockstar's official GTA VI credits list Manny Perez as Raul Bautista.",
+    "boobie-ike": "Rockstar's official GTA VI credits list Mike Forbs as Boobie Ike.",
+    "dre-quan-priest": "Rockstar's official GTA VI credits list Naiqui Macabroad as Dre'Quan Priest.",
+    "real-dimez": "Rockstar's official GTA VI credits list Hood Brat as Bae-Luxe and Krissy Celess as Roxy Rashad, the two members of Real Dimez."
+}
