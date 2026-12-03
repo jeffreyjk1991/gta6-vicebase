@@ -170,12 +170,12 @@ def facts_page():
 
 def map_page():
     path='/map/'
-    desc='Detailed interactive GTA 6 community map: zoom to buildings, streets and districts across Leonida. Search GTADB community landmarks, filter, and save private pins. Not the official in-game map.'
+    desc='Explore the GTA 6 interactive community map of Leonida and Vice City. Zoom, search landmarks, filter places and save private pins. Includes an official map link.'
     ld=[{'@context':'https://schema.org','@type':'CollectionPage','name':'GTA 6 interactive Leonida map','description':desc,'url':uri(path),'about':{'@type':'VideoGame','name':'Grand Theft Auto VI','url':ROCKSTAR}},
         {'@context':'https://schema.org','@type':'ItemList','name':'Rockstar-named GTA 6 regions','itemListElement':[{'@type':'ListItem','position':i+1,'name':v[1],'url':f'https://www.rockstargames.com/VI/only-in-leonida/{"kalaga" if v[0]=="mount-kalaga" else v[0]}'} for i,v in enumerate(REGIONS)]}]
     safe_data=json.dumps(MAP_ITEMS,ensure_ascii=True,separators=(',',':')).replace('<','\\u003c')
     body=atlas_body()+'<script id="atlas-data" type="application/json">'+safe_data+'</script>'
-    write(path,page('GTA 6 Detailed Map of Leonida, Streets & Buildings | GTASIX',desc,body,'map',path,ld,extra_head='<script defer src="/assets/map.js"></script>'))
+    write(path,page('GTA 6 Interactive Map: Leonida & Vice City | GTASIX',desc,body,'map',path,ld,extra_head='<script defer src="/assets/map.js"></script>'))
 
 def buy_page():
     path='/buy/'
