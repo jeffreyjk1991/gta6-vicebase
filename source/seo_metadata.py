@@ -6,7 +6,7 @@ content visible on each page, and search rankings cannot be guaranteed.
 import re
 
 TITLE_OVERRIDES = {
-    '/guides/gta-6-editions-compared/': 'GTA 6 Standard vs Ultimate: Worth It? | GTASIX',
+    '/guides/gta-6-editions-compared/': 'GTA 6 Standard vs Ultimate: Price & Extras | GTASIX',
     '/guides/gta-6-how-to-save/': 'How to Save in GTA 6: Autosave & 15 Slots | GTASIX',
     '/guides/gta-6-how-to-switch-characters/': 'GTA 6: How to Switch Jason & Lucia | GTASIX',
     '/guides/gta-6-jason-lucia-voice-actors/': 'GTA 6 Jason Voice Actor: Dylan Rourke | GTASIX',
@@ -35,7 +35,7 @@ TITLE_OVERRIDES = {
 }
 
 META_OVERRIDES = {
-    '/guides/gta-6-editions-compared/': 'Compare GTA 6 Standard and Ultimate editions: base game, bonus content and a later upgrade option. Check official listings before paying more.',
+    '/guides/gta-6-editions-compared/': 'GTA 6 Standard ($79.99) vs Ultimate ($99.99) U.S. launch prices, bonus vehicles and cosmetics, upgrade steps and code-in-box differences.',
     '/guides/gta-6-release-date-and-time/': 'GTA 6 released November 19, 2026 for PS5 and Xbox Series X|S. Rockstar confirms availability; PC release date remains unannounced.',
     '/guides/gta-6-cheat-codes/': 'GTA 6 cheats reported by hands-on reviewers: story unlocks, how to enter them, money codes, and warnings about saving and trophies.',
     '/guides/gta-6-how-to-save/': 'How to save GTA 6 on PS5 and Xbox: 15 manual save slots, autosave, and why Save Game is greyed out during missions.',
