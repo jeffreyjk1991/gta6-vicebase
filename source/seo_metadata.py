@@ -36,7 +36,7 @@ TITLE_OVERRIDES = {
 
 META_OVERRIDES = {
     '/guides/gta-6-editions-compared/': 'GTA 6 Standard ($79.99) vs Ultimate ($99.99) U.S. launch prices, bonus vehicles and cosmetics, upgrade steps and code-in-box differences.',
-    '/guides/gta-6-release-date-and-time/': 'GTA 6 released November 19, 2026 for PS5 and Xbox Series X|S. Rockstar confirms availability; PC release date remains unannounced.',
+    '/guides/gta-6-release-date-and-time/': 'GTA 6 launched November 19, 2026 on PS5 and Xbox Series X|S. Learn Xbox One cloud play, Remote Play on PC or mobile, and native PC release status.',
     '/guides/gta-6-cheat-codes/': 'GTA 6 cheats reported by hands-on reviewers: story unlocks, how to enter them, money codes, and warnings about saving and trophies.',
     '/guides/gta-6-how-to-save/': 'How to save GTA 6 on PS5 and Xbox: 15 manual save slots, autosave, and why Save Game is greyed out during missions.',
     '/guides/gta-6-how-to-switch-characters/': 'GTA 6 controls for switching Jason and Lucia on PS5 and Xbox, when the Partner Menu unlocks, and why swapping is unavailable.',
