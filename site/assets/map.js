@@ -25,9 +25,10 @@
   function save(){try{localStorage.setItem('gtasix-atlas-bookmarks-v1',JSON.stringify([...bookmarks]));localStorage.setItem('gtasix-private-pins-v1',JSON.stringify(personal));}catch{}}
   function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
   function items(){return mode==='concept'?concept:community.concat(personal);}
-  function match(p){const cat=filterMode==='all'||filterMode===p.cat||p.cat==='custom';const text=(!query||(p.title+' '+(p.subtitle||'')+' '+(p.description||'')).toLowerCase().includes(query));return cat&&text;}
+  function isSaved(p){return bookmarks.has(p.id)||p.kind==='custom';}
+  function match(p){const cat=filterMode==='saved'?isSaved(p):filterMode==='all'||filterMode===p.cat||p.cat==='custom';const text=(!query||(p.title+' '+(p.subtitle||'')+' '+(p.description||'')).toLowerCase().includes(query));return cat&&text;}
   function visibleItems(){return items().filter(match);}
-  function updateSaved(){const v=$('[data-atlas-saved]');if(v)v.textContent=bookmarks.size+' saved place'+(bookmarks.size===1?'':'s')+' / '+personal.length+' personal pin'+(personal.length===1?'':'s');}
+  function updateSaved(){const v=$('[data-atlas-saved]');if(v)v.textContent=bookmarks.size+' saved place'+(bookmarks.size===1?'':'s')+' / '+personal.length+' personal pin'+(personal.length===1?'':'s');const n=$('[data-filter-count="saved"]');if(n)n.textContent=String(items().filter(isSaved).length);}
   function pxToWorld(px,py){return {x:(px-x)/scale,y:(py-y)/scale};}
   function constrainCamera(){
     const vw=vp.clientWidth,vh=vp.clientHeight,sw=W*scale,sh=H*scale;
@@ -78,7 +79,7 @@
     }
     query='';search.value='';filterMode='all';filterButtons();reset();drawList();
   }
-  function filterButtons(){$$('[data-atlas-filter]').forEach(btn=>{const on=btn.dataset.atlasFilter===filterMode;btn.classList.toggle('is-selected',on);btn.setAttribute('aria-pressed',String(on));const cat=btn.dataset.atlasFilter;const count=cat==='all'?items().length:items().filter(i=>i.cat===cat).length;const tag=btn.querySelector('[data-filter-count]');if(tag)tag.textContent=String(count);});}
+  function filterButtons(){$$('[data-atlas-filter]').forEach(btn=>{const on=btn.dataset.atlasFilter===filterMode;btn.classList.toggle('is-selected',on);btn.setAttribute('aria-pressed',String(on));const cat=btn.dataset.atlasFilter;const count=cat==='all'?items().length:cat==='saved'?items().filter(isSaved).length:items().filter(i=>i.cat===cat).length;const tag=btn.querySelector('[data-filter-count]');if(tag)tag.textContent=String(count);});}
   function closeDetail(){selected=null;$('#atlas-detail').hidden=true;$('#atlas-pin-form').hidden=true;}
   function showDetail(item,focus=true){
     selected=item;
@@ -108,7 +109,7 @@
       const star=document.createElement('span');star.className='atlas-result-star';star.textContent=bookmarks.has(item.id)?'★':'↗';btn.append(glyph,copy,star);btn.addEventListener('click',()=>showDetail(item));frag.append(btn);
     });list.append(frag);
     if(matches.length>100){const p=document.createElement('p');p.className='atlas-no-results';p.textContent='Showing first 100 of '+matches.length+' places. Search a name to narrow the list.';list.append(p);}
-    if(!matches.length){const p=document.createElement('p');p.className='atlas-no-results';p.textContent='No places found. Try another name or a different filter.';list.append(p);}
+    if(!matches.length){const p=document.createElement('p');p.className='atlas-no-results';p.textContent=filterMode==='saved'&&!query?'No saved places in this view. Select All places to save a location, or switch map styles to see other bookmarks.':'No places found. Try another name or a different filter.';list.append(p);}
     $('[data-atlas-count]').textContent=matches.length+' PLACES';updateSaved();schedulePins();
   }
   function drawPins(){
