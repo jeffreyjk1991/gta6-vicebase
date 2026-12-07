@@ -26,7 +26,8 @@
   try{const v=JSON.parse((localStorage.getItem('gtasix-private-pins-v1')||localStorage.getItem('vicebase-private-pins-v1'))||'[]');if(Array.isArray(v))personal=v.filter(p=>p&&typeof p.title==='string'&&Number.isFinite(p.x)&&Number.isFinite(p.y)).slice(0,150).map(p=>({...p,kind:'custom',cat:'custom'}));}catch{}
   function save(){try{localStorage.setItem('gtasix-atlas-bookmarks-v1',JSON.stringify([...bookmarks]));localStorage.setItem('gtasix-private-pins-v1',JSON.stringify(personal));localStorage.setItem('gtasix-atlas-visited-v1',JSON.stringify([...visited]));}catch{}}
   function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
-  function items(){return mode==='concept'?concept:community.concat(personal);}
+  function pinMapMode(p){return p.mapMode==='concept'?'concept':'detailed';}
+  function items(){const pins=personal.filter(p=>pinMapMode(p)===mode);return (mode==='concept'?concept:community).concat(pins);}
   function isSaved(p){return bookmarks.has(p.id)||p.kind==='custom';}
   function isToVisit(p,bookmarks,visited){return (bookmarks.has(p.id)||p.kind==='custom')&&!visited.has(p.id);}
   function isVisited(p,bookmarks,visited){return (bookmarks.has(p.id)||p.kind==='custom')&&visited.has(p.id);}
@@ -63,7 +64,7 @@
   function maybeUpgradeImage(){if(mode!=='detailed'||highLoaded||scale<=fitScale*3.3||!imageLoaded)return;highLoaded=true;const img=new Image();img.onload=()=>{if(mode==='detailed')base.src=assets.high;};img.onerror=()=>{highLoaded=false;};img.src=assets.high;}
   function activateMode(next,reason=''){
     if(next===mode&&imageLoaded)return;
-    closeDetail();mode=next;
+    closeDetail();addPin=false;pinAt=null;$('#atlas-add').classList.remove('selected');mode=next;
     const m=modes[mode];W=m.w;H=m.h;world.style.width=W+'px';world.style.height=H+'px';
     $('#atlas-detailed').classList.toggle('selected',mode==='detailed');$('#atlas-concept').classList.toggle('selected',mode==='concept');
     $('#atlas-detailed').setAttribute('aria-pressed',String(mode==='detailed'));$('#atlas-concept').setAttribute('aria-pressed',String(mode==='concept'));
@@ -153,9 +154,9 @@
   $('#atlas-delete-custom').addEventListener('click',()=>{if(!selected||selected.kind!=='custom')return;personal=personal.filter(p=>p.id!==selected.id);bookmarks.delete(selected.id);visited.delete(selected.id);save();closeDetail();drawList();});
   $$('[data-jump]').forEach(btn=>btn.addEventListener('click',()=>focusRegion(btn.dataset.jump)));
   $('#atlas-zoom-in').addEventListener('click',()=>zoom(1.6));$('#atlas-zoom-out').addEventListener('click',()=>zoom(1/1.6));$('#atlas-reset').addEventListener('click',()=>{closeDetail();reset();});
-  $('#atlas-add').addEventListener('click',()=>{addPin=!addPin;$('#atlas-add').classList.toggle('selected',addPin);$('#atlas-hint').textContent=addPin?'TAP ANY STREET OR BUILDING TO ADD YOUR PRIVATE PIN':'DRAG TO PAN / SCROLL OR PINCH TO ZOOM';});
-  $('#atlas-pin-cancel').addEventListener('click',()=>{$('#atlas-pin-form').hidden=true;});
-  $('#atlas-pin-form').addEventListener('submit',e=>{e.preventDefault();const title=$('#atlas-pin-name').value.trim().slice(0,70);if(!title||!pinAt)return;const item={id:'private-'+Date.now(),title,subtitle:'Personal map annotation',description:'Your own marked spot.',x:clamp(pinAt.x,0,W),y:clamp(pinAt.y,0,H),cat:'custom',kind:'custom'};personal.push(item);save();$('#atlas-pin-form').hidden=true;filterMode='all';filterButtons();showDetail(item,false);});
+  $('#atlas-add').addEventListener('click',()=>{if(!addPin&&personal.length>=150){window.alert('You have 150 private pins. Delete one before adding another.');return;}addPin=!addPin;$('#atlas-add').classList.toggle('selected',addPin);$('#atlas-hint').textContent=addPin?'TAP ANY STREET OR BUILDING TO ADD YOUR PRIVATE PIN':'DRAG TO PAN / SCROLL OR PINCH TO ZOOM';});
+  $('#atlas-pin-cancel').addEventListener('click',()=>{pinAt=null;$('#atlas-pin-form').hidden=true;});
+  $('#atlas-pin-form').addEventListener('submit',e=>{e.preventDefault();const title=$('#atlas-pin-name').value.trim().slice(0,70);if(!title||!pinAt)return;if(personal.length>=150){window.alert('You have 150 private pins. Delete one before adding another.');return;}const item={id:'private-'+Date.now(),mapMode:mode,title,subtitle:'Personal map annotation',description:'Your own marked spot.',x:clamp(pinAt.x,0,W),y:clamp(pinAt.y,0,H),cat:'custom',kind:'custom'};personal.push(item);save();$('#atlas-pin-form').hidden=true;filterMode='all';filterButtons();showDetail(item,false);});
   vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoom(e.deltaY<0?1.23:1/1.23,e.clientX-r.left,e.clientY-r.top);},{passive:false});
   const points=new Map();let pan=null,pinch=null,moved=false,lastTap=null;
   function setupPan(point){pan={startX:point.x,startY:point.y,offsetX:x,offsetY:y};pinch=null;}
