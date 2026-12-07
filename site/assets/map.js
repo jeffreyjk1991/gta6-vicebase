@@ -29,9 +29,10 @@
   function items(){return mode==='concept'?concept:community.concat(personal);}
   function isSaved(p){return bookmarks.has(p.id)||p.kind==='custom';}
   function isToVisit(p,bookmarks,visited){return (bookmarks.has(p.id)||p.kind==='custom')&&!visited.has(p.id);}
-  function match(p){const cat=filterMode==='saved'?isSaved(p):filterMode==='todo'?isToVisit(p,bookmarks,visited):filterMode==='all'||filterMode===p.cat||p.cat==='custom';const text=(!query||(p.title+' '+(p.subtitle||'')+' '+(p.description||'')).toLowerCase().includes(query));return cat&&text;}
+  function isVisited(p,bookmarks,visited){return (bookmarks.has(p.id)||p.kind==='custom')&&visited.has(p.id);}
+  function match(p){const cat=filterMode==='saved'?isSaved(p):filterMode==='todo'?isToVisit(p,bookmarks,visited):filterMode==='visited'?isVisited(p,bookmarks,visited):filterMode==='all'||filterMode===p.cat||p.cat==='custom';const text=(!query||(p.title+' '+(p.subtitle||'')+' '+(p.description||'')).toLowerCase().includes(query));return cat&&text;}
   function visibleItems(){return items().filter(match);}
-  function updateSaved(){const v=$('[data-atlas-saved]');if(v)v.textContent=bookmarks.size+' saved place'+(bookmarks.size===1?'':'s')+' / '+personal.length+' personal pin'+(personal.length===1?'':'s');const n=$('[data-filter-count="saved"]');if(n)n.textContent=String(items().filter(isSaved).length);const saved=items().filter(isSaved);const todo=saved.filter(p=>isToVisit(p,bookmarks,visited)).length;const t=$('[data-filter-count="todo"]');if(t)t.textContent=String(todo);const status=$('[data-atlas-visited-count]');if(status)status.textContent=(saved.length-todo)+" of "+saved.length+" saved places visited in this view";}
+  function updateSaved(){const v=$('[data-atlas-saved]');if(v)v.textContent=bookmarks.size+' saved place'+(bookmarks.size===1?'':'s')+' / '+personal.length+' personal pin'+(personal.length===1?'':'s');const n=$('[data-filter-count="saved"]');if(n)n.textContent=String(items().filter(isSaved).length);const saved=items().filter(isSaved);const todo=saved.filter(p=>isToVisit(p,bookmarks,visited)).length;const t=$('[data-filter-count="todo"]');if(t)t.textContent=String(todo);const done=$('[data-filter-count="visited"]');if(done)done.textContent=String(saved.length-todo);const status=$('[data-atlas-visited-count]');if(status)status.textContent=(saved.length-todo)+" of "+saved.length+" saved places visited in this view";}
   function pxToWorld(px,py){return {x:(px-x)/scale,y:(py-y)/scale};}
   function constrainCamera(){
     const vw=vp.clientWidth,vh=vp.clientHeight,sw=W*scale,sh=H*scale;
@@ -82,7 +83,7 @@
     }
     query='';search.value='';filterMode='all';filterButtons();reset();drawList();
   }
-  function filterButtons(){$$('[data-atlas-filter]').forEach(btn=>{const on=btn.dataset.atlasFilter===filterMode;btn.classList.toggle('is-selected',on);btn.setAttribute('aria-pressed',String(on));const cat=btn.dataset.atlasFilter;const count=cat==='all'?items().length:cat==='saved'?items().filter(isSaved).length:cat==='todo'?items().filter(p=>isToVisit(p,bookmarks,visited)).length:items().filter(i=>i.cat===cat).length;const tag=btn.querySelector('[data-filter-count]');if(tag)tag.textContent=String(count);});}
+  function filterButtons(){$$('[data-atlas-filter]').forEach(btn=>{const on=btn.dataset.atlasFilter===filterMode;btn.classList.toggle('is-selected',on);btn.setAttribute('aria-pressed',String(on));const cat=btn.dataset.atlasFilter;const count=cat==='all'?items().length:cat==='saved'?items().filter(isSaved).length:cat==='todo'?items().filter(p=>isToVisit(p,bookmarks,visited)).length:cat==='visited'?items().filter(p=>isVisited(p,bookmarks,visited)).length:items().filter(i=>i.cat===cat).length;const tag=btn.querySelector('[data-filter-count]');if(tag)tag.textContent=String(count);});}
   function closeDetail(){selected=null;$('#atlas-detail').hidden=true;$('#atlas-pin-form').hidden=true;}
   function showDetail(item,focus=true){
     selected=item;
@@ -112,7 +113,7 @@
       const star=document.createElement('span');star.className='atlas-result-star';star.textContent=isSaved(item)&&visited.has(item.id)?'✓':bookmarks.has(item.id)?'★':'↗';if(isSaved(item)&&visited.has(item.id))star.setAttribute('aria-label','Visited');btn.append(glyph,copy,star);btn.addEventListener('click',()=>showDetail(item));frag.append(btn);
     });list.append(frag);
     if(matches.length>100){const p=document.createElement('p');p.className='atlas-no-results';p.textContent='Showing first 100 of '+matches.length+' places. Search a name to narrow the list.';list.append(p);}
-    if(!matches.length){const p=document.createElement('p');p.className='atlas-no-results';p.textContent=filterMode==='todo'&&!query?'No unvisited saved places in this view. Save another place or switch to Saved places to review your visits.':filterMode==='saved'&&!query?'No saved places in this view. Select All places to save a location, or switch map styles to see other bookmarks.':'No places found. Try another name or a different filter.';list.append(p);}
+    if(!matches.length){const p=document.createElement('p');p.className='atlas-no-results';p.textContent=filterMode==='visited'&&!query?'No visited places in this view. Open a saved place and mark it visited to start.':filterMode==='todo'&&!query?'No unvisited saved places in this view. Save another place or switch to Visited to review your visits.':filterMode==='saved'&&!query?'No saved places in this view. Select All places to save a location, or switch map styles to see other bookmarks.':'No places found. Try another name or a different filter.';list.append(p);}
     $('[data-atlas-count]').textContent=matches.length+' PLACES';updateSaved();schedulePins();
   }
   function drawPins(){
@@ -145,7 +146,7 @@
   $('#atlas-concept').addEventListener('click',()=>activateMode('concept'));
   $$('[data-atlas-filter]').forEach(btn=>btn.addEventListener('click',()=>{filterMode=btn.dataset.atlasFilter;filterButtons();drawList();}));
   search.addEventListener('input',()=>{query=search.value.trim().toLowerCase();drawList();});
-  $$('#atlas-clear').forEach(b=>b.addEventListener('click',()=>{bookmarks.clear();visited.clear();personal=[];save();drawList();closeDetail();}));
+  $$('#atlas-clear').forEach(b=>b.addEventListener('click',()=>{if(!(bookmarks.size||visited.size||personal.length))return;if(!window.confirm('Clear all saved places, visit progress and private pins from this browser? This cannot be undone.'))return;bookmarks.clear();visited.clear();personal=[];save();drawList();closeDetail();}));
   $('#atlas-close-detail').addEventListener('click',closeDetail);
   $('#atlas-bookmark').addEventListener('click',()=>{if(!selected)return;if(bookmarks.has(selected.id)){bookmarks.delete(selected.id);if(selected.kind!=='custom')visited.delete(selected.id);}else bookmarks.add(selected.id);save();showDetail(selected,false);});
   $('#atlas-visited')?.addEventListener('click',()=>{if(!selected||!isSaved(selected))return;if(visited.has(selected.id))visited.delete(selected.id);else visited.add(selected.id);save();showDetail(selected,false);});
