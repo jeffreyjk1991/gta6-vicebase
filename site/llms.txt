@@ -5,7 +5,7 @@ Last reviewed: November 20, 2026
 An unofficial Grand Theft Auto VI resource. Not affiliated with Rockstar Games.
 
 ## Primary answers
-- GTA 6 Online release date: https://www.gtasix.tech/gta-6-online/ — no official GTA VI multiplayer launch date as of November 20, 2026; the initial game is single player.
+- GTA 6 Online release date: https://www.gtasix.tech/gta-6-online/ — no official GTA VI multiplayer launch date as of December 10, 2026; the initial game is single player.
 - GTA 6 Help Center: https://www.gtasix.tech/gta-6-help/ — platform-specific troubleshooting for PS5 and Xbox, source-backed and without unverified guaranteed fixes.
 - Latest GTA VI launch: https://www.gtasix.tech/guides/gta-6-release-date-and-time/
 - GTA VI PC status: https://www.gtasix.tech/guides/gta-6-pc-release-system-requirements/
