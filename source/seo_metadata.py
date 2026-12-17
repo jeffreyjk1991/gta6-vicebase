@@ -27,7 +27,7 @@ TITLE_OVERRIDES = {
     '/guides/gta-6-console-performance-fps/': 'GTA 6 FPS & Console Performance: Confirmed | GTASIX',
     '/guides/gta-6-leonida-vice-city-map/': 'GTA 6 Map: Leonida Regions Explained | GTASIX',
     '/guides/gta-6-cheat-codes/': 'GTA 6 Cheats: PS5, Xbox Codes & Unlocks | GTASIX',
-    '/guides/gta-6-vehicles-best-cars/': "GTA 6 Key Cloner: How to Unlock It & Vehicle Tips | GTASIX",
+    '/guides/gta-6-vehicles-best-cars/': "GTA 6 Key Cloner & Advanced Tracker Removal | GTASIX",
     '/guides/gta-6-missions-walkthroughs/': 'GTA 6 Missions & Walkthroughs: Guide Hub | GTASIX',
     '/guides/gta-6-best-price-where-to-buy/': 'GTA 6 Price Comparison & Buying Tips | GTASIX',
     '/guides/gta-6-jason-lucia-characters/': 'GTA 6 Jason & Lucia: Character Guide | GTASIX',
@@ -35,7 +35,7 @@ TITLE_OVERRIDES = {
 }
 
 META_OVERRIDES = {
-    "/guides/gta-6-vehicles-best-cars/": "Unlock the GTA 6 Key Cloner in Chapter 3, troubleshoot Randy's call, and compare vehicle access and performance without unsupported rankings.",
+    "/guides/gta-6-vehicles-best-cars/": "Unlock the Key Cloner, learn when Randy enables advanced tracker removal, and register or sell cars at Pay ’n’ Spray in GTA VI.",
     '/guides/gta-6-editions-compared/': 'GTA 6 Standard ($79.99) vs Ultimate ($99.99) U.S. launch prices, bonus vehicles and cosmetics, upgrade steps and code-in-box differences.',
     '/guides/gta-6-release-date-and-time/': 'GTA 6 launched November 19, 2026 on PS5 and Xbox Series X|S. Learn Xbox One cloud play, Remote Play on PC or mobile, and native PC release status.',
     '/guides/gta-6-cheat-codes/': 'GTA 6 cheats reported by hands-on reviewers: story unlocks, how to enter them, money codes, and warnings about saving and trophies.',
