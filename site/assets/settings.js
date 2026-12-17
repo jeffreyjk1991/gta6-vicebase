@@ -20,7 +20,8 @@
       ['Motion Blur Strength','Display','0','Cut down visual smearing when turning.'],
       ['Targeting','Gameplay → Combat','Partial','Aim nudges toward a target without full lock-on.'],
       ['Aim Assist Strength','Gameplay → Combat','4','An approachable starting value; tune down for challenge.'],
-      ['Look / Aim Sensitivity','Controller','7 / 7','Start close to the menu baseline, then adjust gradually.'],
+      ['Look / Aim Sensitivity','Controller','8 / 6–7','Tune look and aim separately, one step at a time.'],
+      ['Stick Deadzones','Controller','2–3 if stable','Raise only the affected stick if it drifts at rest.'],
       ['Movement Speed','Gameplay → Movement','Run','Faster movement through the city.'],
       ['Camera Shake','Camera → Comfort','Off','Keeps chases and shootouts visually calmer.'],
       ['Minimap','UI → Navigation','Always On','See turnoffs and objectives while learning Leonida.'],
@@ -29,7 +30,8 @@
     combat:[
       ['Targeting','Gameplay → Combat','Partial or Lock-On','Use Lock-On for easier missions; Partial for more control.'],
       ['Aim Assist Strength','Gameplay → Combat','4–5','Raise it only if target acquisition feels difficult.'],
-      ['Look / Aim Sensitivity','Controller','9 / 8','Try quicker look movement without overshooting your aim.'],
+      ['Look / Aim Sensitivity','Controller','8–9 / 6–7','Quicker camera turns with controlled aiming; lower aim if you overshoot.'],
+      ['Stick Deadzones','Controller','Lowest stable value','Start at the default and lower one step at a time; raise if drifting.'],
       ['Aim Response Curve','Controller','Standard','A predictable baseline; experiment only after familiarizing yourself.'],
       ['Quick Draw','Gameplay → Combat','On','Useful if you want faster reactions in encounters.'],
       ['Motion Blur Strength','Display','0','Keep moving targets easier to track.'],
@@ -42,6 +44,7 @@
       ['Motion Blur Strength','Display','0','Sharper scenery during fast turns.'],
       ['Cinematic Vehicle Crash Frequency','Camera → Cinematic','Low','Fewer forced cinematic interruptions.'],
       ['Look Sensitivity','Controller','7–9','Comfortable side checks during maneuvers.'],
+      ['Left Stick Deadzone','Controller','Lowest stable value','Raise one step if the vehicle steers while the stick is centered.'],
       ['Minimap','UI → Navigation','Always On','See upcoming turns in chases.'],
       ['Camera Shake','Camera → Comfort','Off','Less visual bounce after collisions.'],
       ['GPS Voice','Audio','On','Helpful when watching the road rather than the map.']
