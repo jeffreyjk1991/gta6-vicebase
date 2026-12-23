@@ -402,6 +402,8 @@ for _item in _issue_json.loads((_IssuePath(__file__).with_name("issue_guides.jso
     add(_item["slug"], _item["title"], _item["category"], _item["summary"], _item["answer"],
         _item["steps"], _item["faqs"], sources=_item["sources"], status=_item["status"],
         read=_item["read"], aliases=_item["aliases"])
+    if _item.get("updated"): articles[-1]["updated"]=_item["updated"]
+    if _item.get("updated"): articles[-1]["published"]="2026-11-20"
 
 import json as _gameplay_json
 from pathlib import Path as _GameplayPath
