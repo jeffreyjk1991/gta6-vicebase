@@ -54,7 +54,7 @@ META_OVERRIDES = {
     '/gta-6-facts/': 'GTA 6 confirmed facts: November 19, 2026 launch, PS5 and Xbox platforms, Leonida regions, Jason and Lucia, storage, editions and open questions.',
     '/guides/gta-6-download-size-ps5-xbox/': 'PS5 recommends at least 212 GB free for GTA 6. Learn what that number means, how to check Xbox storage and how to make space safely.',
     '/guides/best-ps5-ssd-requirements-for-gta-6/': 'Need more GTA 6 space on PS5? Check Sony-compatible M.2 SSD specifications, heatsink requirements and installation guidance before you buy.',
-    '/guides/gta-6-pc-release-system-requirements/': 'GTA 6 on PC: check the March 2027 rumor, unknown system requirements, unofficial VODKA ports and fake download risks against official platform information.',
+    '/guides/gta-6-pc-release-system-requirements/': 'GTA 6 PC release status, VODKA shutdown, unofficial RTX 5090 footage and download safety. Check confirmed platforms and unknown PC requirements.',
     '/guides/gta-6-console-performance-fps/': 'What is confirmed about GTA 6 frame rates and PS5, PS5 Pro and Xbox performance? Separate official statements from benchmark guesses.',
     '/guides/gta-6-leonida-vice-city-map/': 'Explore Rockstar-named GTA 6 locations including Vice City and Leonida Keys. Compare official regions with the unofficial fan-made interactive map.',
     '/guides/gta-6-missions-walkthroughs/': 'Get GTA 6 mission help, spoiler-controlled early hints and an objective checklist. Find your next step or open the linked walkthrough directory.',
