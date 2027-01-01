@@ -30,7 +30,7 @@ TITLE_OVERRIDES = {
     '/guides/gta-6-vehicles-best-cars/': "GTA 6 Key Cloner & Advanced Tracker Removal | GTASIX",
     '/guides/gta-6-missions-walkthroughs/': 'GTA 6 Missions & Walkthroughs: Guide Hub | GTASIX',
     '/guides/gta-6-best-price-where-to-buy/': 'GTA 6 Price Comparison & Buying Tips | GTASIX',
-    '/guides/gta-6-jason-lucia-characters/': 'GTA 6 Jason & Lucia: Character Guide | GTASIX',
+    '/guides/gta-6-jason-lucia-characters/': 'GTA 6 Jason & Lucia: Characters and Relationship System | GTASIX',
     '/guides/gta-6-preload-not-working/': 'GTA 6 Preload Not Working? PS5 & Xbox Fixes | GTASIX',
 }
 
@@ -59,7 +59,7 @@ META_OVERRIDES = {
     '/guides/gta-6-leonida-vice-city-map/': 'Explore Rockstar-named GTA 6 locations including Vice City and Leonida Keys. Compare official regions with the unofficial fan-made interactive map.',
     '/guides/gta-6-missions-walkthroughs/': 'Get GTA 6 mission help, spoiler-controlled early hints and an objective checklist. Find your next step or open the linked walkthrough directory.',
     '/guides/gta-6-best-price-where-to-buy/': 'Compare GTA 6 Standard Edition prices on PS5 and Xbox, digital versus code-in-box copies and safe ways to save at checkout.',
-    '/guides/gta-6-jason-lucia-characters/': 'Who are Jason Duval and Lucia Caminos in GTA 6? See Rockstar-confirmed story details and links to full character dossiers.',
+    '/guides/gta-6-jason-lucia-characters/': 'Meet Jason and Lucia, and check the reported GTA 6 relationship changes, decay timer, Check In and what Rockstar has confirmed.',
     '/guides/gta-6-preload-not-working/': 'GTA 6 preload missing or stuck? Check store entitlement, console storage, download queues, network status and safer first troubleshooting steps.',
 }
 
