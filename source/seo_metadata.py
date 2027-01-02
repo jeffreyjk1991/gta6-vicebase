@@ -35,6 +35,7 @@ TITLE_OVERRIDES = {
 }
 
 META_OVERRIDES = {
+    '/guides/gta-6-achievements-trophies-100-percent/': 'Track GTA 6 100% completion, study animals with binoculars, plan stunts, protect your save and understand PS5 trophies and Xbox achievements.',
     "/guides/gta-6-vehicles-best-cars/": "Unlock the Key Cloner, learn when Randy enables advanced tracker removal, and register or sell cars at Pay ’n’ Spray in GTA VI.",
     '/guides/gta-6-editions-compared/': 'GTA 6 Standard ($79.99) vs Ultimate ($99.99) U.S. launch prices, bonus vehicles and cosmetics, upgrade steps and code-in-box differences.',
     '/guides/gta-6-release-date-and-time/': 'GTA 6 launched November 19, 2026 on PS5 and Xbox Series X|S. Learn Xbox One cloud play, Remote Play on PC or mobile, and native PC release status.',
